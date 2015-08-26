@@ -28,11 +28,14 @@ docker run --name some-drupal -p 8080:80 -d drupal
 
 
 Opciones interesantes:
+
+```
  -it : para interactivo
  -d : daemon
  3000:14002 : relación puertos
  var=Pierre : pasar variables
  -v : volumenes, mapear directorios
+```
 
 Supervisor Docker: Reinicia Procesos automáticamente, no mas restart manual
 

@@ -1,11 +1,10 @@
 Welcome to the MyDocker wiki!
 
-Quick Tutorial
+Quick Tutorial OSX
 
 ```
-OSX
 
-Docker Quickstart Terminal
+App: Docker Quickstart Terminal
 docker build --tag = meetup/pierre .
 cat Dockerfile
 FROM busybox

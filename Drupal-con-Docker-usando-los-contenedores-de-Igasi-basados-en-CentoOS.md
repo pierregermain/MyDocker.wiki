@@ -43,7 +43,7 @@ Vamos a usar Rutas concretas donde usar nuestros proyectos. Un proyecto tendrá 
  - files: Aqui descargaremos los ficheros subidos a dev
  - drupal: Aqui clonaremos el código del proyecto que se encuentra en git
 
-Por ejemplo si tengo un proyecto llamado nombreproyecto usaré la siguiente estructura:
+Por ejemplo si tengo un proyecto llamado nombreproyecto, podría tener una estructura muy parecida a la siguiente:
 
 ```
 [nombreproyecto] tree -L 2

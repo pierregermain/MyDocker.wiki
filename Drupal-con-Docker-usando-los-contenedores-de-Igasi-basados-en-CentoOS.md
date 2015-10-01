@@ -97,6 +97,26 @@ En nuestro caso estamos creando una página web basada en Drupal 7  entonces eje
 docker docker pull igasi/drupal7centosbase
 ```
 
+## Ejecución del Contenedor
+
+```
+docker run --privileged=true -d -t -P -v /var/www/nombreproyecto:/var/www/html:rw --name nombreproyecto igasi/drupal7centosbase:latest
+```
+
+### Averiguar la IP del Contenedor
+
+```
+docker inspect nombreproyecto|grep IPA
+```
+
+Imaginémonos que nos devuelve la IP 1.1.1.1
+
+### Conectarse al contenedor
+
+```
+ssh root@1.1.1.1
+```
+
 ## Desde dentro del Contenedor:
 Se han creado varios aliases interesantes. Para verlos ejecutar `alias`
 
@@ -125,7 +145,7 @@ drush cc all
 
 
 ## Configuración de Hosts en local
-Si nuestro contenedor tiene la IP 1.1.1.1. podremos acceder a dicha IP con el dominio nombreproyecto.local si lo añadimos a nuestro fichero */etc/hosts* con la siguiente sintaxis `nombreproyecto.local 1.1.1.1.`
+Si nuestro contenedor tiene la IP 1.1.1.1 podremos acceder a dicha IP con el dominio nombreproyecto.local si lo añadimos a nuestro fichero */etc/hosts* con la siguiente sintaxis `nombreproyecto.local 1.1.1.1`
 
 Ahora para acceder a nuestro contenedor usamos:
 

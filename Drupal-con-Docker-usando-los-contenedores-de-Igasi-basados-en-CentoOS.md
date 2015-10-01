@@ -113,6 +113,8 @@ Imaginémonos que nos devuelve la IP 1.1.1.1
 
 ### Conectarse al contenedor
 
+El usuario y la contraseña es *root*
+
 ```
 ssh root@1.1.1.1
 ```

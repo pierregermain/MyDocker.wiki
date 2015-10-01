@@ -28,9 +28,9 @@ https://docs.docker.com/installation/ubuntulinux/#create-a-docker-group
 
 # HOla Mundo en Docker
 
-´´´
+```
 sudo docker run hello-world
 # respositories installed
 sudo cat /var/lib/docker/repositories-aufs | python -m json.tool
-´´´
+```
 

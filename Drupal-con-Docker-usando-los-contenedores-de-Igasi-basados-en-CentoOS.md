@@ -43,14 +43,16 @@ sudo cat /var/lib/docker/repositories-aufs | python -m json.tool
 
 ## Organización de las partes del proyecto
 
-Vamos a usar Rutas concretas donde usar nuestros proyectos. Un proyecto tendrá las siguientes tres carpetas:
- - db: Aqui descargaremos la DB del entorno dev
- - files: Aqui descargaremos los ficheros subidos a dev
- - drupal: Aqui clonaremos el código del proyecto que se encuentra en git
+Vamos a imaginarnos que tenemos nuestro proyecto en la ruta `~/nombreproyecto`
 
-Se ha optado esta organización en 3 partes ya que es la usada en en entorno de desarollo de pantheon.
+Vamos a usar Rutas concretas internas dentro de nuestro proyectos. Cada proyecto tendrá las siguientes tres carpetas:
+ - *db*: Aquí descargaremos la DB del entorno dev
+ - *files*: Aquí descargaremos los ficheros subidos a dev
+ - *drupal*: Aquí clonaremos el código del proyecto que se encuentra en git
 
-Por ejemplo si tengo un proyecto llamado nombreproyecto, podría tener una estructura muy parecida a la siguiente:
+Se ha optado por esta organización en 3 partes ya que es la usada en en entorno de desarollo de pantheon.
+
+Por ejemplo si tengo un proyecto llamado nombreproyecto, podría tener una estructura tal que así:
 
 ```
 [nombreproyecto] tree -L 2
@@ -102,7 +104,7 @@ docker docker pull igasi/drupal7centosbase
 ## Ejecución del Contenedor
 
 ```
-docker run --privileged=true -d -t -P -v /var/www/nombreproyecto:/var/www/html:rw --name nombreproyecto igasi/drupal7centosbase:latest
+docker run --privileged=true -d -t -P -v ~/nombreproyecto:/var/www/html:rw --name nombreproyecto igasi/drupal7centosbase:latest
 ```
 
 ### Averiguar la IP del Contenedor

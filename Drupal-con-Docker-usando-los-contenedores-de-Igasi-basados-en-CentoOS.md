@@ -26,6 +26,11 @@ sudo service docker.io start
 Una vez isntalado Docker recomiendo habilitar el grupo Docker en nuestra distribución:
 https://docs.docker.com/installation/ubuntulinux/#create-a-docker-group
 
+```
+groups
+sudo usermod -aG docker pierre
+```
+
 # Hola Mundo en Docker
 
 ```

@@ -87,3 +87,37 @@ Por ejemplo si tengo un proyecto llamado nombreproyecto, podría tener una estru
     └── nombreproyecto.tar.gz
 ```
 
+## Descarga del Contenedor adecuado
+
+Desde docker hub elegimos el contenedor que más se ajuste a nuestras necesidades:
+https://hub.docker.com/r/igasi/
+
+En nuestro caso estamos creando una página web basada en Drupal 7  entonces ejecutamos:
+```
+docker docker pull igasi/drupal7centosbase
+```
+
+## Desde dentro del Contenedor:
+Se han creado varios aliases interesantes. Para verlos ejecutar `alias`
+
+### Instalación de la DB
+```
+pv /var/www/html/db/nombreproyecto_database.sql.gz |gunzip|mysql -u root -p drupal
+```
+### Configuración de la DB
+```
+vi /var/www/html/drupal/sites/default/setting.php +215
+
+### Instalación de los ficheros
+```
+tar -zvxf /var/www/html/files/nombreproyecto_files.tar.gz
+mv /var/www/html/files/files_dev /var/www/html/drupal/sites/default/files
+chown apache:root -R /var/www/html/drupal/sites/default/files
+chmod g+w /var/www/html/drupal/sites/default/files
+chown root:apache /var/www/html/drupal/sites/default/settings.php
+drush cc all
+```
+
+
+## Configuración de Hosts
+

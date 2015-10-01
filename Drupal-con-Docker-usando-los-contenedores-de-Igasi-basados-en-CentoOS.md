@@ -1,4 +1,4 @@
-Igasi ha creado unos contenedores basados en CentOS para ejecutar Drupal.
+Igasi ha creado unos contenedores basados en CentOS para ejecutar Drupal. La idea es usar esto para ejecutar Drupal en tu máquina local usando un entorno de desarollo de pantheon en dev.
 
 Expongo aquí mi pequeño wiki personal usando *Linux Mint* basado en Ubuntu.
 
@@ -47,6 +47,8 @@ Vamos a usar Rutas concretas donde usar nuestros proyectos. Un proyecto tendrá 
  - db: Aqui descargaremos la DB del entorno dev
  - files: Aqui descargaremos los ficheros subidos a dev
  - drupal: Aqui clonaremos el código del proyecto que se encuentra en git
+
+Se ha optado esta organización en 3 partes ya que es la usada en en entorno de desarollo de pantheon.
 
 Por ejemplo si tengo un proyecto llamado nombreproyecto, podría tener una estructura muy parecida a la siguiente:
 
@@ -124,6 +126,10 @@ Se han creado varios aliases interesantes. Para verlos ejecutar `alias`
 
 ### Instalación de la DB
 
+Parámetros por defecto usado:
+Nombre DB: *drupal*
+Usuario DB: *root*
+Contraseña: No hay contraseña
 ```
 pv /var/www/html/db/nombreproyecto_database.sql.gz |gunzip|mysql -u root -p drupal
 ```

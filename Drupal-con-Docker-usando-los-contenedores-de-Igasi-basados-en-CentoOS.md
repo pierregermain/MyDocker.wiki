@@ -34,9 +34,9 @@ sudo docker run hello-world
 sudo cat /var/lib/docker/repositories-aufs | python -m json.tool
 ```
 
-# Uso de las imágenes de Igasi
+# Uso de los contenedores de Igasi
 
-## Elegir Rutas
+## Organización de las partes del proyecto
 
 Vamos a usar Rutas concretas donde usar nuestros proyectos. Un proyecto tendrá las siguientes tres carpetas:
  - db: Aqui descargaremos la DB del entorno dev

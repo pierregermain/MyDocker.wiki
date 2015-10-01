@@ -39,9 +39,9 @@ sudo cat /var/lib/docker/repositories-aufs | python -m json.tool
 ## Elegir Rutas
 
 Vamos a usar Rutas concretas donde usar nuestros proyectos. Un proyecto tendrá las siguientes tres carpetas:
- - db
- - files
- - code
+ - db: Aqui descargaremos la DB del entorno dev
+ - files: Aqui descargaremos los ficheros subidos a dev
+ - drupal: Aqui clonaremos el código del proyecto que se encuentra en git
 
 Por ejemplo si tengo un proyecto llamado nombreproyecto usaré la siguiente estructura:
 

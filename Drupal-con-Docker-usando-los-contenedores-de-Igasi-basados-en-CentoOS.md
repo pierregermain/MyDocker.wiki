@@ -23,7 +23,7 @@ sudo apt-get install docker.io
 sudo service docker.io start
 ```
 
-Una vez isntalado Docker recomiendo habilitar el grupo Docker en nuestra distribución:
+Una vez instalado Docker recomiendo habilitar el grupo Docker en nuestra distribución:
 https://docs.docker.com/installation/ubuntulinux/#create-a-docker-group
 
 ```

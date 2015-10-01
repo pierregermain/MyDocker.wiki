@@ -46,17 +46,39 @@ Vamos a usar Rutas concretas donde usar nuestros proyectos. Un proyecto tendrá 
 Por ejemplo si tengo un proyecto llamado nombreproyecto usaré la siguiente estructura:
 
 ```
-[nombreproyecto] tree -L 2 -d
+[nombreproyecto] tree -L 2
 .
 ├── db
+│   └── nombreproyecto.sql.gz
 ├── drupal
+│   ├── authorize.php
+│   ├── CHANGELOG.txt
+│   ├── config.codekit
+│   ├── COPYRIGHT.txt
+│   ├── cron.php
+│   ├── dronixbasics.make
 │   ├── includes
+│   ├── index.php
+│   ├── INSTALL.mysql.txt
+│   ├── INSTALL.pgsql.txt
+│   ├── install.php
+│   ├── INSTALL.sqlite.txt
+│   ├── INSTALL.txt
+│   ├── LICENSE.txt
+│   ├── MAINTAINERS.txt
 │   ├── misc
 │   ├── modules
 │   ├── profiles
+│   ├── README.txt
+│   ├── robots.txt
 │   ├── scripts
 │   ├── sites
-│   └── themes
+│   ├── themes
+│   ├── update.php
+│   ├── UPGRADE.txt
+│   ├── web.config
+│   └── xmlrpc.php
 └── files
+    └── nombreproyecto.tar.gz
 ```
 

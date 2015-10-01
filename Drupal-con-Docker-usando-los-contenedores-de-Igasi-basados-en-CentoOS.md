@@ -101,14 +101,19 @@ docker docker pull igasi/drupal7centosbase
 Se han creado varios aliases interesantes. Para verlos ejecutar `alias`
 
 ### Instalación de la DB
+
 ```
 pv /var/www/html/db/nombreproyecto_database.sql.gz |gunzip|mysql -u root -p drupal
 ```
+
 ### Configuración de la DB
+
 ```
 vi /var/www/html/drupal/sites/default/setting.php +215
+```
 
 ### Instalación de los ficheros
+
 ```
 tar -zvxf /var/www/html/files/nombreproyecto_files.tar.gz
 mv /var/www/html/files/files_dev /var/www/html/drupal/sites/default/files
@@ -123,6 +128,7 @@ drush cc all
 Si nuestro contenedor tiene la IP 1.1.1.1. podremos acceder a dicha IP con el dominio nombreproyecto.local si lo añadimos a nuestro fichero */etc/hosts* con la siguiente sintaxis `nombreproyecto.local 1.1.1.1.`
 
 Ahora para acceder a nuestro contenedor usamos:
+
 ```
 ssh root@nombreproyecto.local
 ```

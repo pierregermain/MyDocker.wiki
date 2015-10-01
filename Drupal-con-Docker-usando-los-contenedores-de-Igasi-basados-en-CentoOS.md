@@ -28,7 +28,7 @@ https://docs.docker.com/installation/ubuntulinux/#create-a-docker-group
 
 ```
 groups
-sudo usermod -aG docker pierre
+sudo usermod -aG docker nombre_usuario_a_agregar_al_grupo_docker
 ```
 
 # Hola Mundo en Docker

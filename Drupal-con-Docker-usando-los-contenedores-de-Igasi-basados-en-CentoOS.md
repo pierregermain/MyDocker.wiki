@@ -30,7 +30,33 @@ https://docs.docker.com/installation/ubuntulinux/#create-a-docker-group
 
 ```
 sudo docker run hello-world
-# respositories installed
+# repositorios instalados
 sudo cat /var/lib/docker/repositories-aufs | python -m json.tool
+```
+
+# Uso de las imágenes de Igasi
+
+## Elegir Rutas
+
+Vamos a usar Rutas concretas donde usar nuestros proyectos. Un proyecto tendrá las siguientes tres carpetas:
+ - db
+ - files
+ - code
+
+Por ejemplo si tengo un proyecto llamado nombreproyecto usaré la siguiente estructura:
+
+```
+[nombreproyecto] tree -L 2 -d
+.
+├── db
+├── drupal
+│   ├── includes
+│   ├── misc
+│   ├── modules
+│   ├── profiles
+│   ├── scripts
+│   ├── sites
+│   └── themes
+└── files
 ```
 

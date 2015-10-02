@@ -98,7 +98,7 @@ https://hub.docker.com/r/igasi/
 
 En nuestro caso estamos creando una página web basada en Drupal 7  entonces ejecutamos:
 ```
-docker docker pull igasi/drupal7centosbase
+docker pull igasi/drupal7centosbase
 ```
 
 ## Ejecución del Contenedor

@@ -133,21 +133,34 @@ ssh root@1.1.1.1
 ## Desde dentro del Contenedor:
 Se han creado varios aliases interesantes. Para verlos ejecutar `alias`
 
+### Levantar servicios
+
+```
+service httpd start && service mysqld start
+```
+
 ### Instalación de la DB
 
 Parámetros por defecto usado:
-Nombre DB: *drupal*
-Usuario DB: *root*
-Contraseña: No hay contraseña
+  - Nombre DB: *drupal*
+  - Usuario DB: *root*
+  - Contraseña: No hay contraseña
+  - Puerto: No se usa puerto
+
+#### Configuración de la DB
+
+```
+vi /var/www/html/drupal/sites/default/settings.php +215
+```
+
+#### Instalación de la DB
 ```
 pv /var/www/html/db/nombreproyecto_database.sql.gz |gunzip|mysql -u root -p drupal
 ```
 
-### Configuración de la DB
+Nota: el comando *pv* sirve para controlar el tiempo transcurrido y los errores al usar tuberías *|*
 
-```
-vi /var/www/html/drupal/sites/default/setting.php +215
-```
+
 
 ### Instalación de los ficheros
 

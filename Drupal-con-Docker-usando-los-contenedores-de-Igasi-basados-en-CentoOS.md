@@ -155,7 +155,7 @@ drush cc all
 
 
 ## Configuración de Hosts en local
-Si nuestro contenedor tiene la IP 1.1.1.1 podremos acceder a dicha IP con el dominio nombreproyecto.local si lo añadimos a nuestro fichero */etc/hosts* con la siguiente sintaxis `nombreproyecto.local 1.1.1.1`
+Si nuestro contenedor tiene la IP 1.1.1.1 podremos acceder a dicha IP con el dominio nombreproyecto.local si lo añadimos a nuestro fichero */etc/hosts* con la siguiente sintaxis `1.1.1.1 nombreproyecto.local`
 
 Ahora para acceder a nuestro contenedor usamos:
 

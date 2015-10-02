@@ -107,6 +107,12 @@ docker pull igasi/drupal7centosbase
 docker run --privileged=true -d -t -P -v ~/nombreproyecto:/var/www/html:rw --name nombreproyecto igasi/drupal7centosbase:latest
 ```
 
+Si queremos antes de ejecutar el contenedor matarlo usar lo siguiente:
+
+docker stop nombreproyecto
+docker rm -f nombreproyecto
+
+
 ### Averiguar la IP del Contenedor
 
 ```

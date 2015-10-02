@@ -109,9 +109,10 @@ docker run --privileged=true -d -t -P -v ~/nombreproyecto:/var/www/html:rw --nam
 
 Si queremos antes de ejecutar el contenedor matarlo usar lo siguiente:
 
+```
 docker stop nombreproyecto
 docker rm -f nombreproyecto
-
+```
 
 ### Averiguar la IP del Contenedor
 

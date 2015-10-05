@@ -182,3 +182,13 @@ Ahora para acceder a nuestro contenedor usamos:
 ```
 ssh root@nombreproyecto.local
 ```
+
+# Dia a Dia con Docker
+
+```
+docker info
+docker ps
+docker inspect $DockerProject | grep IPA'
+vim /etc/hosts
+ssh root@nombreproyecto.local
+```

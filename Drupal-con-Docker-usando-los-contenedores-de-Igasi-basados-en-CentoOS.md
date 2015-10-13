@@ -192,3 +192,10 @@ docker inspect $DockerProject | grep IPA'
 vim /etc/hosts
 ssh root@nombreproyecto.local
 ```
+
+Si no hay ningún contenedor corriendo
+
+```
+docker ps -a
+docker start nombre-del-contenedor
+```

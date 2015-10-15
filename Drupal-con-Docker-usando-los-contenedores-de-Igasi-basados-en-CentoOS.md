@@ -130,6 +130,15 @@ El usuario y la contraseña es *root*
 ssh root@1.1.1.1
 ```
 
+#### En OS X
+
+Hay un problema con ssh en OS X pero puedes correr /bin/bash desde fuera con:
+```
+docker exec -it <container id> /bin/bash
+```
+
+Puedes encontrar el container id con `docker ps`
+
 ## Desde dentro del Contenedor:
 Se han creado varios aliases interesantes. Para verlos ejecutar `alias`
 

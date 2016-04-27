@@ -60,33 +60,7 @@ Por ejemplo si tengo un proyecto llamado nombreproyecto, podría tener una estru
 ├── db
 │   └── nombreproyecto.sql.gz
 ├── drupal
-│   ├── authorize.php
-│   ├── CHANGELOG.txt
-│   ├── config.codekit
-│   ├── COPYRIGHT.txt
-│   ├── cron.php
-│   ├── dronixbasics.make
-│   ├── includes
-│   ├── index.php
-│   ├── INSTALL.mysql.txt
-│   ├── INSTALL.pgsql.txt
-│   ├── install.php
-│   ├── INSTALL.sqlite.txt
-│   ├── INSTALL.txt
-│   ├── LICENSE.txt
-│   ├── MAINTAINERS.txt
-│   ├── misc
-│   ├── modules
-│   ├── profiles
-│   ├── README.txt
-│   ├── robots.txt
-│   ├── scripts
-│   ├── sites
-│   ├── themes
-│   ├── update.php
-│   ├── UPGRADE.txt
-│   ├── web.config
-│   └── xmlrpc.php
+│   ├── (ficheros de drupal)
 └── files
     └── nombreproyecto.tar.gz
 ```
@@ -96,15 +70,27 @@ Por ejemplo si tengo un proyecto llamado nombreproyecto, podría tener una estru
 Desde docker hub elegimos el contenedor que más se ajuste a nuestras necesidades:
 https://hub.docker.com/r/igasi/
 
-En nuestro caso estamos creando una página web basada en Drupal 7  entonces ejecutamos:
+#### Para Drupal 7  entonces ejecutamos:
 ```
 docker pull igasi/drupal7centosbase
 ```
 
+#### Para Drupal 8
+```
+docker pull igasi/drupal8centos6base/
+```
+
 ## Ejecución del Contenedor
 
+#### Para Drupal 7
 ```
-docker run --privileged=true -d -t -P -v ~/nombreproyecto:/var/www/html:rw --name nombreproyecto igasi/drupal7centosbase:latest
+docker run --privileged=true -d -t -P -v ~/webapps/nombreproyecto:/var/www/html:rw --name nombreproyecto igasi/drupal7centosbase:latest
+```
+
+#### Para Drupal 8
+
+```
+docker run --privileged=true -d -t -P -v ~/webapps/nombreproyecto:/var/www/html:rw --name nombreproyecto igasi/drupal8centos6base:latest
 ```
 
 Si queremos antes de ejecutar el contenedor matarlo usar lo siguiente:
@@ -120,15 +106,28 @@ docker rm -f nombreproyecto
 docker inspect nombreproyecto|grep IPA
 ```
 
-Imaginémonos que nos devuelve la IP 1.1.1.1
+Imaginémonos que nos devuelve la IP 172.17.0.1
+
+#### Configuración de Hosts en local
+
+Si nuestro contenedor tiene la IP 172.17.0.1 podremos acceder a dicha IP con el dominio nombreproyecto.local si lo añadimos a nuestro fichero */etc/hosts* con la siguiente sintaxis
+
+```
+172.17.0.1 nombreproyecto.local
+```
+Así será más fácil conectarse al contenedor
+
+Nota: Cada vez que levantes docker la IP puede cambiar. Tengo unos scripts en mi repo llamado *DevOps* para cambiar dicha IP de forma automática.
 
 ### Conectarse al contenedor
 
 El usuario y la contraseña es *root*
 
 ```
-ssh root@1.1.1.1
+ssh root@miproyecto.local
 ```
+
+--------
 
 #### En OS X
 
@@ -159,6 +158,8 @@ docker exec -it <container id> /bin/bash
 
 Puedes encontrar el container id con `docker ps`
 
+------
+
 ## Desde dentro del Contenedor:
 Se han creado varios aliases interesantes. Para verlos ejecutar `alias`
 
@@ -187,11 +188,11 @@ vi /var/www/html/drupal/sites/default/settings.php +215
 pv /var/www/html/db/nombreproyecto_database.sql.gz |gunzip|mysql -u root -p drupal
 ```
 
-Nota: el comando *pv* sirve para controlar el tiempo transcurrido y los errores al usar tuberías *|*
+Nota: el comando *pv* sirve para controlar el tiempo transcurrido y los errores al usar tuberías *|*. Hay que instalarlo con yum.
 
 
 
-### Instalación de los ficheros
+### Instalación de los ficheros de la carpeta *sites/default/files*
 
 ```
 tar -zvxf /var/www/html/files/nombreproyecto_files.tar.gz
@@ -203,14 +204,7 @@ drush cc all
 ```
 
 
-## Configuración de Hosts en local
-Si nuestro contenedor tiene la IP 1.1.1.1 podremos acceder a dicha IP con el dominio nombreproyecto.local si lo añadimos a nuestro fichero */etc/hosts* con la siguiente sintaxis `1.1.1.1 nombreproyecto.local`
 
-Ahora para acceder a nuestro contenedor usamos:
-
-```
-ssh root@nombreproyecto.local
-```
 
 # Dia a Dia con Docker
 

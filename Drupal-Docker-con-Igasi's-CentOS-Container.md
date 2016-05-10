@@ -177,7 +177,7 @@ Parámetros por defecto usado:
   - Contraseña: No hay contraseña
   - Puerto: No se usa puerto
 
-para cambiar la contraseña desde mysql `SET PASSWORD FOR 'root'@'localhost' = PASSWORD('nuevaContraseña');`
+
 #### Configuración de la DB
 
 ```

@@ -178,6 +178,7 @@ Parámetros por defecto usado:
   - Contraseña: No hay contraseña
   - Puerto: No se usa puerto
 
+
 #### Configuración de la DB
 
 ```

@@ -172,7 +172,8 @@ service httpd start && service mysqld start
 ### Instalación de la DB
 
 Parámetros por defecto usado:
-  - Nombre DB: *drupal*
+  - Nombre DB (drupal 7): *drupal*
+  - Nombre DB (drupal 8): *drupal8*
   - Usuario DB: *root*
   - Contraseña: No hay contraseña
   - Puerto: No se usa puerto

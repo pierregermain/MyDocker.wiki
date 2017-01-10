@@ -127,39 +127,6 @@ El usuario y la contraseña es *root*
 ssh root@miproyecto.local
 ```
 
---------
-
-#### En OS X
-
-Hay un detalle con las IPs y los puertos en OS X. Primero debemos entender que el `DOCKER_HOST` address en Mac no puede ser localhost, porque estamos utilizando una VM con docker-machine o boot2docker. Por lo tanto primero debemos obtener el mapeo de puertos:
-```
-docker port <container name/id>
-```
-Debemos obtener algo similar a esto:
-```
-➜  files  docker port abcdocker
-22/tcp -> 0.0.0.0:32769
-80/tcp -> 0.0.0.0:32768
-```
-Esto significa que el puerto `80` para web está en el `32768` el problema es que nosotros no podemos acceder a localhost (`0.0.0.0`). Pero podemos obtener la IP del docker-machine con:
-```
-docker-machine ip <docker machine name>
-```
-En mi caso es la 192.168.99.100. Entonces, en mi caso para encontrar Apache, tengo que ir a http://192.168.99.100:32768/ y para accesar por ssh tengo que usar:
-
-```
-ssh -p 32769 root@192.168.99.100
-```
-
-Otra alternativa para entrar es con:
-```
-docker exec -it <container id> /bin/bash
-```
-
-Puedes encontrar el container id con `docker ps`
-
-------
-
 ## Desde dentro del Contenedor:
 Se han creado varios aliases interesantes. Para verlos ejecutar `alias`
 

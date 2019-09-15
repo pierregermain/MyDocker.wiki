@@ -18,10 +18,10 @@ xdebug	phpstorm debug port	9000
 ## xdebug	phpstorm server	
 
 ```
-URL ebl.loc, 
+URL mydrupal.loc, 
 Port 80, 
 Use path mapping 
-./data/www/ebl ==> /shared/httpd/ebl
+./data/www/mydrupal ==> /shared/httpd/mydrupal
 ```
 
 ## xdebug	php.ini (./cfg/php-ini-7.2/php.ini)	

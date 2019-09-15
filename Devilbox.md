@@ -9,11 +9,16 @@ Idekey: PHPSTORM,
 Host: 0.0.0.0, 
 Port: 9000
 ```
-## xdebug	phpstorm debug port	9000
+## xdebug	phpstorm debug port
 
 ```
 xdebug	phpstorm debug port	9000
-xdebug	phpstorm server	"URL ebl.loc, 
+```
+
+## xdebug	phpstorm server	
+
+```
+URL ebl.loc, 
 Port 80, 
 Use path mapping 
 ./data/www/ebl ==> /shared/httpd/ebl

@@ -1,5 +1,8 @@
 # Install Redmine using docker compose
 
+https://github.com/sameersbn/docker-redmine/
+
+
 ```
    git clone git@github.com:sameersbn/docker-redmine.git
    cd docker-redmine/

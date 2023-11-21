@@ -14,4 +14,4 @@ Execute:
    docker-compose up
 ```
 
-Go to http://localhost:10083 , login with admin/admin and change your password!
+Go to http://localhost:10083 , login with admin/admin and change your password. We will use for now admin/12345678

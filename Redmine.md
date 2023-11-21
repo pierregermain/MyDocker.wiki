@@ -13,3 +13,5 @@ Execute:
    git pull origin 4.2-stable 
    docker-compose up
 ```
+
+Go to http://localhost:10083 , login with admin/admin and change your password!
